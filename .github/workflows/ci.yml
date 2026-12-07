@@ -1,6 +1,7 @@
 name: CI Pipeline
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
   pull_request:
@@ -66,6 +67,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
 
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     needs: build-and-push
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
